@@ -12,94 +12,98 @@ import { SnackBarService } from 'src/app/shared/services/snack-bar.service';
 })
 export class ProductsFormComponent implements OnInit {
   productForm !: FormGroup
-  isInEditMode : boolean = false
+  isInEditMode: boolean = false
   editId !: string
   editObj !: Iproduct
-  disableUpdateBtn : boolean = false
+  disableUpdateBtn: boolean = false
 
   constructor(
-    private _productService  : ProductsService,
-    private _snackBar : SnackBarService,
-    private _router : Router,
-    private _route : ActivatedRoute
+    private _productService: ProductsService,
+    private _snackBar: SnackBarService,
+    private _router: Router,
+    private _route: ActivatedRoute
   ) { }
 
   ngOnInit(): void {
     this.createForm()
     this.patchData()
     this.canReturnHandler()
-  } 
+  }
 
-  createForm(){
+  createForm() {
     this.productForm = new FormGroup({
-      pname : new FormControl(null, [Validators.required]),
-      pstatus  : new FormControl('In-Progress'),
-      canReturn : new FormControl(1)
+      pname: new FormControl(null, [Validators.required]),
+      pstatus: new FormControl('In-Progress'),
+      canReturn: new FormControl(1)
     })
   }
 
-  onAdd(){
-    if(this.productForm.invalid){
+  onAdd() {
+    if (this.productForm.invalid) {
       this.productForm.markAllAsTouched()
-    }else{
-      let newProd : Iproduct = {...this.productForm.value, pid: Date.now().toString()}
+    } else {
+      let newProd: Iproduct = { ...this.productForm.value, pid: Date.now().toString() }
       this._productService.onAdd(newProd)
-      .subscribe({
-        next: res => {
-          this._snackBar.openSnackBar(res.msg)
-          this._router.navigate(['products'])
-        },
-        error: err => {
-          this._snackBar.openSnackBar(err.msg)
-        }
-      })
+        .subscribe({
+          next: res => {
+            this._snackBar.openSnackBar(res.msg)
+            this._router.navigate(['products'])
+          },
+          error: err => {
+            this._snackBar.openSnackBar(err.msg)
+          }
+        })
     }
   }
 
-  patchData(){
-   this.editId = this._route.snapshot.paramMap.get('id')!
-    if(this.editId){
+  get formControls() {
+    return this.productForm.controls
+  }
+
+  patchData() {
+    this.editId = this._route.snapshot.paramMap.get('id')!
+    if (this.editId) {
       this.isInEditMode = true
       this._productService.fetchProById(this.editId)
-      .subscribe({
-        next :res => {
-          this.editObj = res
-          this.productForm.patchValue(this.editObj)
-        },
-        error : err => {
-          console.log(err);         
-        }
-      })
+        .subscribe({
+          next: res => {
+            this.editObj = res
+            this.productForm.patchValue(this.editObj)
+          },
+          error: err => {
+            console.log(err);
+          }
+        })
     }
   }
 
-  canReturnHandler(){
+  canReturnHandler() {
     this._route.queryParams.subscribe(params => {
-      if(params['cr'] == 0){
+      if (params['cr'] == 0) {
         this.disableUpdateBtn = true
         this.productForm.disable()
-      }else{
-         this.disableUpdateBtn = false
+      } else {
+        this.disableUpdateBtn = false
         this.productForm.enable()
       }
     })
   }
 
-  onUpdate(){
-    if(this.productForm.invalid){
+  onUpdate() {
+    if (this.productForm.invalid) {
       this.productForm.markAllAsTouched()
-    }else{
-      let updateObj: Iproduct = {...this.productForm.value, pid : this.editObj.pid}
+    } else {
+      let updateObj: Iproduct = { ...this.productForm.value, pid: this.editObj.pid }
       this._productService.onUpdate(updateObj)
-      .subscribe({
-        next: res => {
-          this._snackBar.openSnackBar(res.msg)
-          this._router.navigate(['products'])
-        },
-        error : err => {
-          this._snackBar.openSnackBar(err.msg)
-        }
-      })
+        .subscribe({
+          next: res => {
+            this._snackBar.openSnackBar(res.msg)
+            this._router.navigate(['products'])
+          },
+          error: err => {
+            this._snackBar.openSnackBar(err.msg)
+          }
+        })
     }
   }
 

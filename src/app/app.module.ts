@@ -19,6 +19,8 @@ import { PageNotFoundComponent } from './shared/comp/page-not-found/page-not-fou
 import { ProductsFormComponent } from './shared/comp/products-dash/products-form/products-form.component';
 import { ProductsDetailComponent } from './shared/comp/products-dash/products-detail/products-detail.component';
 import { GetConfirmComponent } from './shared/comp/products-dash/get-confirm/get-confirm.component';
+import { UserFormComponent } from './shared/comp/users-dash/user-form/user-form.component';
+import { UserDetailComponent } from './shared/comp/users-dash/user-detail/user-detail.component';
 
 @NgModule({
   declarations: [
@@ -31,7 +33,9 @@ import { GetConfirmComponent } from './shared/comp/products-dash/get-confirm/get
     PageNotFoundComponent,
     ProductsFormComponent,
     ProductsDetailComponent,
-    GetConfirmComponent
+    GetConfirmComponent,
+    UserFormComponent,
+    UserDetailComponent
   ],
   imports: [
     BrowserModule,
