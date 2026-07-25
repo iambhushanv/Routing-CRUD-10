@@ -98,12 +98,25 @@ export class ProductsFormComponent implements OnInit {
         .subscribe({
           next: res => {
             this._snackBar.openSnackBar(res.msg)
-            this._router.navigate(['products'])
+            this.productForm.reset()
+            this.isInEditMode = false
+            this._router.navigate(['products', updateObj.pid], 
+              {queryParams : {cr : updateObj.canReturn}}
+            )
           },
           error: err => {
             this._snackBar.openSnackBar(err.msg)
           }
         })
+    }
+  }
+
+  canDeactivate(){
+    if(this.productForm.dirty && this.isInEditMode){
+      let confirmation = confirm(`Are you sure, you want to discard the changes?`)
+      return confirmation
+    }else {
+      return true
     }
   }
 

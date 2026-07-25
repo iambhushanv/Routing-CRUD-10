@@ -14,7 +14,6 @@ import { Iuser } from 'src/app/shared/models/user';
 })
 export class UserFormComponent implements OnInit {
 
-
   isInEditMode: boolean = false
   userForm !: FormGroup
   editUser = {} as Iuser
@@ -159,6 +158,10 @@ export class UserFormComponent implements OnInit {
     }
   }
 
+  onskillRemove(i: number){
+    this.skillsArr.removeAt(i)
+  }
+
   onUpdate(){
     if(this.userForm.invalid){
       this.userForm.markAllAsTouched()
@@ -168,12 +171,24 @@ export class UserFormComponent implements OnInit {
       .subscribe({
         next: res => {
           this._snackBar.openSnackBar(res.msg)
-          this._router.navigate(['/users'])
+          this.userForm.reset()
+          this.isInEditMode = false
+          this._router.navigate(['/users', updateObj.userId], 
+            {queryParams : {ur : updateObj.userRole} }
+          )
         },
         error : err => {
           this._snackBar.openSnackBar(err.msg)
         }
       })
+    }
+  }
+
+  canDeactivate(){
+    if(this.userForm.dirty && this.isInEditMode ){
+        return confirm(`Are you sure, you want to discard the changes?`)
+    }else{
+      return true
     }
   }
 

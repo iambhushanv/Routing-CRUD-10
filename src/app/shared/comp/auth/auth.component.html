@@ -1,0 +1,61 @@
+<main class="main-auth">
+    <ng-container *ngIf="!allReadyHasAccount">
+        <div class="card">
+            <div class="card-body">
+                <h3 class="font-weight-bold">Sign Up</h3>
+                <form [formGroup]="signUpForm" (ngSubmit)="onSignUP()">
+                    <div class="form-group">
+                        <label for="email">Email*</label>
+                        <input type="text" formControlName="email" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password*</label>
+                        <div class="password-wrapper">
+                            <input [type]="hidePassword ? 'password' : 'text' " formControlName="password"
+                                class="form-control">
+                            <mat-icon (click)="togglePasswordVisibility()" class="toggle-icon">
+                                {{hidePassword ? 'visibility_off' : 'visibility'}}
+                            </mat-icon>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="userRole">User Role*</label>
+                        <select type="text" formControlName="userRole" class="form-control">
+                            <option value="admin">Admin</option>
+                            <option value="buyer">Buyer</option>
+                            <option value="SuperAdmin">SuperAdmin</option>
+                        </select>
+                    </div>
+                    <button mat-raised-button color="primary" type="submit" class="w-100 mb-2">Sign Up</button>
+                </form>
+                <a href="javascript:;" (click)="!allReadyHasAccount = true">Already have Account</a>
+            </div>
+        </div>
+    </ng-container>
+
+    <ng-container *ngIf="allReadyHasAccount">
+        <div class="card">
+            <div class="card-body">
+                <h3 class="font-weight-bold">Log In</h3>
+                <form [formGroup]="loginForm" (ngSubmit)="onLogin()">
+                    <div class="form-group">
+                        <label for="email">Email*</label>
+                        <input type="text" formControlName="email" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password*</label>
+                         <div class="password-wrapper">
+                            <input [type]="hidePassword ? 'password' : 'text' " formControlName="password"
+                                class="form-control">
+                            <mat-icon (click)="togglePasswordVisibility()" class="toggle-icon">
+                                {{hidePassword ? 'visibility_off' : 'visibility'}}
+                            </mat-icon>
+                        </div>
+                    </div>
+                    <button mat-raised-button color="primary" type="submit" class="w-100 mb-2">Log In</button>
+                </form>
+                <a href="javascript:;" (click)="allReadyHasAccount = false">Don't have Account</a>
+            </div>
+        </div>
+    </ng-container>
+</main>

@@ -9,69 +9,102 @@ import { ProductsFormComponent } from './shared/comp/products-dash/products-form
 import { ProductsDetailComponent } from './shared/comp/products-dash/products-detail/products-detail.component';
 import { UserFormComponent } from './shared/comp/users-dash/user-form/user-form.component';
 import { UserDetailComponent } from './shared/comp/users-dash/user-detail/user-detail.component';
+import { AuthComponent } from './shared/comp/auth/auth.component';
+import { AuthguardService } from './shared/services/authguard.service';
+import { CanDeactivateGuard } from './shared/services/canDeactive.guard';
+import { UserRoleGuard } from './shared/services/user-role.guard';
+import { ProductResolverService } from './shared/services/product-resolver.service';
 
 const routes: Routes = [
   {
-    path: 'home',
-    component: HomeDashComponent
+    path: '',
+    component: AuthComponent
   },
   {
-    path: '',
-    redirectTo: 'home',
-    pathMatch: 'full'
+    path: 'home',
+    component: HomeDashComponent,
+    canActivate: [AuthguardService, UserRoleGuard],
+    data: {
+      userRoles: ['buyer', 'admin', 'superAdmin']
+    }
   },
+
   {
     path: 'users',
     component: UsersDashComponent,
+    canActivateChild: [AuthguardService, UserRoleGuard],
+    data: {
+      userRoles: ['buyer', 'admin', 'superAdmin']
+    },
     children: [
       {
         path: 'addUser',
-        component: UserFormComponent
+        component: UserFormComponent,
+        data: {
+          userRoles: ['admin', 'superAdmin']
+        }
       },
       {
         path: ':id',
-        component: UserDetailComponent
+        component: UserDetailComponent,
+        data: {
+          userRoles: ['admin', 'superAdmin']
+        }
       },
       {
         path: ':id/edit',
-        component: UserFormComponent
+        component: UserFormComponent,
+        canDeactivate: [CanDeactivateGuard],
+        data: {
+          userRoles: ['admin', 'superAdmin']
+        }
       }
     ]
   },
   {
     path: 'products',
     component: ProductsDashComponent,
-     children: [
+    canActivateChild: [AuthguardService, UserRoleGuard],
+    resolve : {
+      product : ProductResolverService
+    },
+    data: {
+      userRoles: ['buyer', 'admin', 'superAdmin']
+    },
+    children: [
       {
         path: 'addProduct',
-        component: ProductsFormComponent
+        component: ProductsFormComponent,
+        data: {
+          userRoles: ['buyer', 'admin', 'superAdmin']
+        },
       },
       {
         path: ':id',
-        component: ProductsDetailComponent
+        component: ProductsDetailComponent,
+        data: {
+          userRoles: ['buyer', 'admin', 'superAdmin']
+        },
       },
       {
         path: ':id/edit',
-        component: ProductsFormComponent
+        component: ProductsFormComponent,
+        canDeactivate: [CanDeactivateGuard],
+        data: {
+          userRoles: ['buyer', 'admin', 'superAdmin']
+        },
+
       }
     ]
 
   },
   {
-    path: 'products/addProduct',
-    component: ProductsFormComponent
-  },
-  {
-    path: 'products/:id',
-    component: ProductsDetailComponent
-  },
-  {
-    path: 'products/:id/edit',
-    component: ProductsFormComponent
-  },
-  {
     path: 'fairs',
-    component: FairsDashComponent
+    component: FairsDashComponent,
+    data: {
+      userRoles: ['superAdmin']
+    },
+    canActivate: [AuthguardService, UserRoleGuard]
   },
   {
     path: 'Page-Not-Found',
